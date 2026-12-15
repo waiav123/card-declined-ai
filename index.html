@@ -3,223 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Card Declined on an AI Subscription: Who Owns the Fix</title>
-<meta name="description" content="A declined card on ChatGPT Plus, Claude Pro, Gemini or Cursor is usually not an empty account. Seven refusal reasons, the party responsible for each, and the retry window that applies. Written for the payer, sells nothing.">
-<link rel="canonical" href="https://waiav123.github.io/card-declined-ai/">
+<title>Card declined on an AI subscription: moved to /code-51-declined/</title>
+<link rel="canonical" href="https://waiav123.github.io/code-51-declined/">
+<meta http-equiv="refresh" content="0;url=https://waiav123.github.io/code-51-declined/">
 <meta name="robots" content="index,follow">
-<meta property="og:title" content="Card Declined on an AI Subscription: Who Owns the Fix">
-<meta property="og:type" content="article">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Why is my card declined only on AI subscriptions and fine everywhere else?","acceptedAnswer":{"@type":"Answer","text":"Because the refusal is happening at the processor or the issuer risk layer, not at the account balance. AI subscriptions are billed as recurring cross-border card-not-present charges from a merchant the card has never paid before, and that combination scores higher than a one-off domestic purchase. A card that works in shops can still fail here."}},
-{"@type":"Question","name":"Does a declined AI subscription charge me anything?","acceptedAnswer":{"@type":"Answer","text":"A declined authorisation captures nothing, but it can leave a pending hold that reduces available balance for a few days. If the merchant shows an order and your statement shows a capture, the payment succeeded and the problem has moved to fulfilment, which is a merchant-side fix."}},
-{"@type":"Question","name":"Should I retry the same card after a decline?","acceptedAnswer":{"@type":"Answer","text":"Once, after something the issuer can see has changed: a pending hold cleared, headroom added, or the online cross-border switch turned on. Repeating an identical request against an unchanged account state produces the same answer and can escalate a plain decline into a risk block."}},
-{"@type":"Question","name":"The billing address is correct and it still declines. What next?","acceptedAnswer":{"@type":"Answer","text":"Check two things the address form does not show: that the country on the card matches the country of the account, and that the merchant's billing country list includes your card's country. A mismatch of country fails the payment before any balance check runs."}},
-{"@type":"Question","name":"Do prepaid and virtual cards work for AI subscriptions?","acceptedAnswer":{"@type":"Answer","text":"Sometimes, and the pattern is card-type specific rather than merchant specific. Cards that do not participate in the verification scheme, or that are issued outside the merchant's accepted countries, fail at the pre-check stage every time regardless of balance. The fix is a different card, not a retry."}}
-]}
-</script>
 <style>
-:root{--ink:#1a1a1a;--muted:#666;--line:#e3e3e3;--accent:#0f5c4d;--bg:#fbfaf7}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--line);background:#fff}
-header.site .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
-.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.02em}
-nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:14px}
-nav a:hover{color:var(--accent)}
-h1{font-size:1.75rem;line-height:1.35;margin:32px 0 10px}
-h2{font-size:1.2rem;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
-h3{font-size:1rem;margin:22px 0 8px}
-.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
-.lead{font-size:1.05rem}
-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:#fff}
-th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
-th{background:#f3f1eb;font-weight:600}
-code{background:#efeee9;padding:1px 5px;border-radius:3px;font-size:13px}
-ul,ol{padding-left:22px}
-li{margin:6px 0}
-.callout{border-left:3px solid var(--accent);background:#fff;padding:12px 16px;margin:24px 0;font-size:14px}
-details{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:10px 0}
-summary{cursor:pointer;font-weight:600}
-footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;color:var(--muted);font-size:13px;background:#fff}
+body{margin:0;background:#fbfaf7;color:#1b1b1b;font:16px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:64px 20px}
+h1{font-size:22px;margin:0 0 12px}
+a{color:#8a3324}
+p{color:#4a4a4a}
 </style>
+<script>location.replace("https://waiav123.github.io/code-51-declined/");</script>
 </head>
 <body>
-
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="./">Payment Error Notes</a>
-    <nav>
-      <a href="#table">Who owns it</a>
-      <a href="#order">Order of checks</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <h1>Card declined on an AI subscription: seven reasons and who actually owns each</h1>
-  <p class="meta">Checked 15 December 2026 · about 1,700 words · 8 minute read</p>
-
-  <p class="lead">A declined card on an AI subscription is usually not an empty account. It is a refusal at one of four places in the payment chain, and only one of those four places is the merchant you are looking at.</p>
-
-  <p>This page is written for the payer, not for the merchant receiving the decline. It sells no cards, no accounts and no "fix my payment" service. What it gives you is the part the error message leaves out: which party can actually clear the refusal, and how long to wait before touching it again.</p>
-
-  <h2 id="table">Seven refusal reasons, four owners</h2>
-
-  <p>A declined charge on an AI subscription is either the issuer refusing an amount, the issuer's risk engine refusing the pattern, the processor rejecting the card type, or the merchant blocking a country before any bank is contacted; the four owners below map straight onto those four refusals.</p>
-
-  <table>
-    <thead>
-      <tr><th>Symptom</th><th>Responsible party</th><th>Action</th><th>Retry window</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Generic "your card was declined" at checkout</td>
-        <td>Issuer</td>
-        <td>Ask the issuer whether a risk block or balance check fired</td>
-        <td>after 24h</td>
-      </tr>
-      <tr>
-        <td>Declined only on AI merchants, fine in shops</td>
-        <td>Issuer</td>
-        <td>Ask for the online cross-border card-not-present switch</td>
-        <td>immediately once enabled</td>
-      </tr>
-      <tr>
-        <td>Declined after address entry, no verification page</td>
-        <td>Merchant</td>
-        <td>Match the billing address exactly as on the statement</td>
-        <td>immediately</td>
-      </tr>
-      <tr>
-        <td>Verification page never loads or code never arrives</td>
-        <td>Issuer</td>
-        <td>Confirm the phone number registered with the issuer receives codes</td>
-        <td>after 24h</td>
-      </tr>
-      <tr>
-        <td><code>do_not_honor</code> on every merchant</td>
-        <td>Issuer</td>
-        <td>Call the issuer; this is a risk block, not a balance problem</td>
-        <td>do not retry</td>
-      </tr>
-      <tr>
-        <td>Prepaid or virtual card refused outright</td>
-        <td>Processor</td>
-        <td>Switch to a card type the merchant's processor accepts</td>
-        <td>next billing cycle</td>
-      </tr>
-      <tr>
-        <td>"Payment method not available in your region"</td>
-        <td>Merchant</td>
-        <td>Change the account region, not the card number</td>
-        <td>do not retry</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <p>Bottom line: read column two before doing anything else, because four of these seven refusals are cleared by the issuer or the processor, and no amount of retrying at the merchant changes them.</p>
-
-  <h2 id="order">The checks, in order</h2>
-
-  <ol>
-    <li><b>Look for an order, not the error.</b> Open the merchant's billing page first. An order with a failed payment note means the money never moved and the fix is on your side; an order with a capture means fulfilment broke and the fix is theirs.</li>
-    <li><b>Look for a pending hold.</b> A hold with no order means the merchant authorised but never captured; it will usually release on its own, and it is the single most common reason a second attempt fails.</li>
-    <li><b>Check the cross-border switch.</b> Many issuers ship cards with online card-not-present use enabled but cross-border use off. One toggle in the issuer's app resolves a large share of these declines.</li>
-    <li><b>Compare address and country.</b> The billing address must match the statement address, and the country on the card must be one the merchant actually bills in. Country mismatches fail before balance is consulted.</li>
-    <li><b>Check the card type.</b> Prepaid and some virtual cards either do not join the verification scheme or are excluded by the processor. Perfectly funded cards fail at this stage every time.</li>
-    <li><b>Change one variable per retry.</b> A different network, a different browser profile, or a different card on the same account. Changing five things at once tells you nothing about which one mattered.</li>
-    <li><b>Stop after two failures on the same merchant.</b> The third attempt is judged by a risk engine that has already seen two failures from the same device, card and address.</li>
-  </ol>
-
-  <h2>What to collect before you contact anyone</h2>
-
-  <p>Support queues on both sides ask the same four things. Having them ready turns a two-day thread into one exchange.</p>
-
-  <table>
-    <thead>
-      <tr><th>Item</th><th>Where to find it</th><th>Why the other side needs it</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Decline code or exact wording</td><td>Issuer app, or the merchant's failed-payment detail</td><td>Separates a balance refusal from a risk block</td></tr>
-      <tr><td>Timestamp and amount attempted</td><td>Statement or the merchant's billing history</td><td>Lets the issuer find the authorisation in their log</td></tr>
-      <tr><td>Order id, if one exists</td><td>Merchant billing page</td><td>Only way the merchant can match the charge to an account</td></tr>
-      <tr><td>Card last four and country of issue</td><td>Your card</td><td>Rules out a region block before anyone debugs the payment</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Why AI subscriptions decline more often than other recurring charges</h2>
-
-  <p>Three structural differences sit behind most of the reports, and none of them is about you doing something wrong.</p>
-
-  <p><b>Everything is cross-border by default.</b> The merchant bills from a country the card's issuer may treat as foreign, in a currency the account may not hold, as a recurring card-not-present charge. Each of those three attributes raises the score the issuer's risk engine assigns to the request.</p>
-
-  <p><b>The amount is not the price.</b> Renewals are authorised with tax and, where a conversion happens, with the issuer's buffer. A card funded to the headline figure will decline on a renewal that is a few percent higher, and the merchant will describe it as a generic decline.</p>
-
-  <p><b>Failed attempts compound.</b> Each attempt can leave a hold, and a burst of attempts on the same merchant raises the risk score for that card. A card that declined once for a real reason can keep declining afterwards for a reason created by the retries.</p>
-
-  <div class="callout">
-    If two different cards on the same account both decline, the constraint is above the card: the account, the issuer, or the merchant's region list. That is the point where more attempts stop producing information and the only useful move is a support ticket with the four items above.
-  </div>
-
-  <h2 id="faq">Questions that follow a decline</h2>
-
-  <details open>
-    <summary>Why is my card declined only on AI subscriptions and fine everywhere else?</summary>
-    <p>Because the refusal is happening at the processor or the issuer risk layer, not at the account balance. AI subscriptions are billed as recurring cross-border card-not-present charges from a merchant the card has never paid before, and that combination scores higher than a one-off domestic purchase. A card that works in shops can still fail here.</p>
-  </details>
-
-  <details>
-    <summary>Does a declined AI subscription charge me anything?</summary>
-    <p>A declined authorisation captures nothing, but it can leave a pending hold that reduces available balance for a few days. If the merchant shows an order and your statement shows a capture, the payment succeeded and the problem has moved to fulfilment, which is a merchant-side fix.</p>
-  </details>
-
-  <details>
-    <summary>Should I retry the same card after a decline?</summary>
-    <p>Once, after something the issuer can see has changed: a pending hold cleared, headroom added, or the online cross-border switch turned on. Repeating an identical request against an unchanged account state produces the same answer and can escalate a plain decline into a risk block.</p>
-  </details>
-
-  <details>
-    <summary>The billing address is correct and it still declines. What next?</summary>
-    <p>Check two things the address form does not show: that the country on the card matches the country of the account, and that the merchant's billing country list includes your card's country. A mismatch of country fails the payment before any balance check runs.</p>
-  </details>
-
-  <details>
-    <summary>Do prepaid and virtual cards work for AI subscriptions?</summary>
-    <p>Sometimes, and the pattern is card-type specific rather than merchant specific. Cards that do not participate in the verification scheme, or that are issued outside the merchant's accepted countries, fail at the pre-check stage every time regardless of balance. The fix is a different card, not a retry.</p>
-  </details>
-
-  <h2>Related notes</h2>
-  <ul>
-    <li><a href="https://waiav123.github.io/chatgpt-renewal-failed/">ChatGPT Plus renewal failed: what OpenAI publishes and what it does not</a></li>
-    <li><a href="https://waiav123.github.io/claude-payment-declined/">Claude Pro payment declined: accepted methods and the address rule</a></li>
-    <li><a href="https://waiav123.github.io/code-51-declined/">Card declined with code 51: what the code says about ownership</a></li>
-    <li><a href="https://waiav123.github.io/3d-secure-failed/">3D Secure verification failed on a subscription: the seven checks, in order</a></li>
-    <li><a href="https://waiav123.github.io/3ds-verify-failed/">3DS 验证失败、扣款未生效：国内卡的三种分支</a></li>
-    <li><a href="https://waiav123.github.io/ai-sub-guide/">AI 订阅报错与掉线：中文排障索引</a></li>
-  </ul>
-
+<main>
+<h1>This page has moved</h1>
+<p>The seven refusal reasons, the four owners, and the code 51 material now live on one page:</p>
+<p><a href="https://waiav123.github.io/code-51-declined/">Card declined, code 51, on a subscription: read the code before you retry</a></p>
+<p>If you are not redirected automatically, the link above goes to the same content.</p>
 </main>
-
-  <nav class="related" aria-label="Related payment notes" style="margin:2.5rem 0 0;padding-top:1.2rem;border-top:1px solid var(--line,#e3e3e3);font-size:.95rem;">
-    <p style="margin:0 0 .5rem;font-weight:600;">Related payment notes</p>
-    <ul style="margin:0;padding-left:1.2rem;line-height:1.7;">
-      <li><a href="https://waiav123.github.io/charged-after-free-trial/">Charged after the free trial ended: three refund routes, one clock that matters</a></li>
-      <li><a href="https://waiav123.github.io/currency-not-supported-card/">Currency not supported: why the card is rarely the problem</a></li>
-      <li><a href="https://waiav123.github.io/code-51-declined/">Code 51 declined: what the code does and does not mean</a></li>
-      <li><a href="https://waiav123.github.io/apple-pay-subscription-failed/">Apple Pay failed a subscription: who actually charges you</a></li>
-      <li><a href="https://waiav123.github.io/app-store-charged-twice/">Charged twice on App Store: four causes, four refund paths</a></li>
-    </ul>
-  </nav>
-
-<footer class="site">
-  <div class="wrap">
-    <p>Payment Error Notes · Independent diagnostic pages on card and subscription errors. No products, no cards, no services sold, no accounts for sale.</p>
-  </div>
-</footer>
-
 </body>
 </html>
